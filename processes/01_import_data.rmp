@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><process version="12.1.001">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operator activated="true" class="process" compatibility="12.1.001" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init"/>
+    <parameter key="random_seed" value="2001"/>
+    <parameter key="send_mail" value="never"/>
+    <parameter key="notification_email" value=""/>
+    <parameter key="process_duration_for_mail" value="30"/>
+    <parameter key="encoding" value="SYSTEM"/>
+    <process expanded="true">
+      <operator activated="true" class="open_file" compatibility="12.1.001" expanded="true" height="68" name="Open File (URL)" width="90" x="20" y="30">
+        <parameter key="resource_type" value="URL"/>
+        <parameter key="url" value="https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv"/>
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="12.1.001" expanded="true" height="68" name="Read CSV" width="90" x="20" y="130">
+        <parameter key="column_separators" value=","/>
+        <parameter key="trim_lines" value="false"/>
+        <parameter key="multiline_text" value="false"/>
+        <parameter key="use_quotes" value="true"/>
+        <parameter key="quotes_character" value="&quot;"/>
+        <parameter key="escape_character" value="\"/>
+        <parameter key="skip_comments" value="false"/>
+        <parameter key="comment_characters" value="#"/>
+        <parameter key="starting_row" value="1"/>
+        <parameter key="parse_numbers" value="true"/>
+        <parameter key="decimal_character" value="."/>
+        <parameter key="grouped_digits" value="false"/>
+        <parameter key="grouping_character" value=","/>
+        <parameter key="infinity_representation" value=""/>
+        <parameter key="date_format" value=""/>
+        <parameter key="use_header_row" value="true"/>
+        <parameter key="header_row" value="1"/>
+        <parameter key="first_row_as_names" value="true"/>
+        <list key="annotations"/>
+        <parameter key="time_zone" value="UTC"/>
+        <parameter key="locale" value="English (United States)"/>
+        <parameter key="encoding" value="UTF-8"/>
+        <parameter key="read_all_values_as_polynominal" value="false"/>
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="customerID.true.polynominal.attribute"/>
+          <parameter key="1" value="gender.true.polynominal.attribute"/>
+          <parameter key="2" value="SeniorCitizen.true.integer.attribute"/>
+          <parameter key="3" value="Partner.true.polynominal.attribute"/>
+          <parameter key="4" value="Dependents.true.polynominal.attribute"/>
+          <parameter key="5" value="tenure.true.integer.attribute"/>
+          <parameter key="6" value="PhoneService.true.polynominal.attribute"/>
+          <parameter key="7" value="MultipleLines.true.polynominal.attribute"/>
+          <parameter key="8" value="InternetService.true.polynominal.attribute"/>
+          <parameter key="9" value="OnlineSecurity.true.polynominal.attribute"/>
+          <parameter key="10" value="OnlineBackup.true.polynominal.attribute"/>
+          <parameter key="11" value="DeviceProtection.true.polynominal.attribute"/>
+          <parameter key="12" value="TechSupport.true.polynominal.attribute"/>
+          <parameter key="13" value="StreamingTV.true.polynominal.attribute"/>
+          <parameter key="14" value="StreamingMovies.true.polynominal.attribute"/>
+          <parameter key="15" value="Contract.true.polynominal.attribute"/>
+          <parameter key="16" value="PaperlessBilling.true.polynominal.attribute"/>
+          <parameter key="17" value="PaymentMethod.true.polynominal.attribute"/>
+          <parameter key="18" value="MonthlyCharges.true.real.attribute"/>
+          <parameter key="19" value="TotalCharges.true.real.attribute"/>
+          <parameter key="20" value="Churn.true.binominal.attribute"/>
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="true"/>
+      </operator>
+      <operator activated="true" class="store" compatibility="12.1.001" expanded="true" height="68" name="Store Telco Customer Churn" width="90" x="180" y="130">
+        <parameter key="repository_entry" value="//Local Repository/data/Telco Customer Churn"/>
+      </operator>
+      <connect from_op="Open File (URL)" from_port="file" to_op="Read CSV" to_port="file"/>
+      <connect from_op="Read CSV" from_port="output" to_op="Store Telco Customer Churn" to_port="input"/>
+      <connect from_op="Store Telco Customer Churn" from_port="through" to_port="result 1"/>
+      <portSpacing port="source_input 1" spacing="0"/>
+      <portSpacing port="sink_result 1" spacing="0"/>
+      <portSpacing port="sink_result 2" spacing="0"/>
+    </process>
+  </operator>
+</process>
